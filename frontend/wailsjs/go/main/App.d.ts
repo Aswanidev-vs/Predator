@@ -4,7 +4,7 @@ import {main} from '../models';
 
 export function AddToQueue(arg1:main.DownloadTask):Promise<string>;
 
-export function CancelTask(arg1:string,arg2:string,arg3:string):Promise<void>;
+export function CancelTask(arg1:string):Promise<void>;
 
 export function CheckAndInstallDeps():Promise<void>;
 

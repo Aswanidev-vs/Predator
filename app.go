@@ -248,15 +248,18 @@ func (a *App) FetchPlaylistInfo(url string) (*PlaylistInfo, error) {
 
 	var playlistTitle, playlistID string
 	videos := []PlaylistVideo{}
+	seen := make(map[string]bool)
+	isFirstNonEmpty := true
 
-	for i, line := range lines {
+	for _, line := range lines {
 		line = strings.TrimSpace(line)
 		if line == "" {
 			continue
 		}
 
-		// First line should be playlist metadata
-		if i == 0 {
+		// First non-empty line should be playlist metadata
+		if isFirstNonEmpty {
+			isFirstNonEmpty = false
 			var playlistMeta struct {
 				Title   string `json:"title"`
 				ID      string `json:"id"`
@@ -278,9 +281,10 @@ func (a *App) FetchPlaylistInfo(url string) (*PlaylistInfo, error) {
 
 			// If entries are included in the first response, use them
 			for _, entry := range playlistMeta.Entries {
-				if entry.ID == "" {
+				if entry.ID == "" || seen[entry.ID] {
 					continue
 				}
+				seen[entry.ID] = true
 				videos = append(videos, PlaylistVideo{
 					ID:       entry.ID,
 					Title:    entry.Title,
@@ -303,7 +307,7 @@ func (a *App) FetchPlaylistInfo(url string) (*PlaylistInfo, error) {
 		}
 
 		if err := json.Unmarshal([]byte(line), &entry); err != nil {
-			log.Printf("Error parsing video entry line %d: %v", i, err)
+			log.Printf("Error parsing video entry: %v", err)
 			continue // Skip invalid entries but continue processing
 		}
 
@@ -315,9 +319,10 @@ func (a *App) FetchPlaylistInfo(url string) (*PlaylistInfo, error) {
 			playlistTitle = entry.PlaylistTitle
 		}
 
-		if entry.ID == "" {
+		if entry.ID == "" || seen[entry.ID] {
 			continue
 		}
+		seen[entry.ID] = true
 
 		videos = append(videos, PlaylistVideo{
 			ID:       entry.ID,
@@ -914,8 +919,9 @@ func findCompletedFile(outDir, videoID, taskType string) (string, int64) {
 var (
 	sem         chan struct{}
 	semOnce     sync.Once
-	activeTasks = make(map[string]context.CancelFunc)
-	tasksMu     sync.RWMutex
+	activeTasks    = make(map[string]context.CancelFunc)
+	activeTaskInfo = make(map[string]DownloadTask)
+	tasksMu        sync.RWMutex
 	taskCounter uint64
 	historyMu   sync.RWMutex
 	ytdlpOnce   sync.Once
@@ -1334,7 +1340,8 @@ func getFFmpegArch() string {
 
 // downloadFileWithProgress downloads a file with progress tracking
 func (a *App) downloadFileWithProgress(url, destPath string, startPercent, endPercent int) error {
-	resp, err := http.Get(url)
+	client := &http.Client{Timeout: depInstallTimeout}
+	resp, err := client.Get(url)
 	if err != nil {
 		return err
 	}
@@ -1587,15 +1594,18 @@ func (a *App) FetchVideoInfo(url string) (*VideoInfo, error) {
 
 			// Always add the resolution, even if size is unknown
 			// Only update if we have a larger size for this resolution
+			_, exists := resMap[res]
 			existingSize := parseSizeString(resMap[res])
-			if size > existingSize {
+			if !exists || size > existingSize {
 				if size > 0 {
 					resMap[res] = formatBytes(float64(size))
 					resHeightMap[*f.Height] = formatBytes(float64(size))
 				} else {
 					// No size info available - mark as unknown
-					resMap[res] = "Unknown"
-					resHeightMap[*f.Height] = "Unknown"
+					if !exists {
+						resMap[res] = "Unknown"
+						resHeightMap[*f.Height] = "Unknown"
+					}
 				}
 			}
 		}
@@ -1667,27 +1677,34 @@ func extractVideoID(url string) string {
 
 	// X/Twitter status ID
 	reXStatus1 := regexp.MustCompile(`^(https?://)?(www\.)?x\.com/[A-Za-z0-9_]+/status/([\d]+)`)
-	if matches := reXStatus1.FindStringSubmatch(url); len(matches) > 2 {
-		return "x_" + matches[2]
+	if matches := reXStatus1.FindStringSubmatch(url); len(matches) > 3 {
+		return "x_" + matches[3]
 	}
 	reXStatus2 := regexp.MustCompile(`^(https?://)?(www\.)?twitter\.com/[A-Za-z0-9_]+/status/([\d]+)`)
-	if matches := reXStatus2.FindStringSubmatch(url); len(matches) > 2 {
-		return "x_" + matches[2]
+	if matches := reXStatus2.FindStringSubmatch(url); len(matches) > 3 {
+		return "x_" + matches[3]
 	}
 	reXStatus3 := regexp.MustCompile(`^(https?://)?(www\.)?x\.com/i/web/status/([\d]+)`)
-	if matches := reXStatus3.FindStringSubmatch(url); len(matches) > 1 {
-		return "x_" + matches[1]
+	if matches := reXStatus3.FindStringSubmatch(url); len(matches) > 3 {
+		return "x_" + matches[3]
 	}
 
 	return ""
 }
 
 // CancelTask cancels a running download task and cleans up partial files
-func (a *App) CancelTask(taskID string, url string, title string) {
+func (a *App) CancelTask(taskID string) {
 	tasksMu.Lock()
+	var task DownloadTask
+	var hasTask bool
 	if cancel, ok := activeTasks[taskID]; ok {
 		cancel()
 		delete(activeTasks, taskID)
+		if info, ok2 := activeTaskInfo[taskID]; ok2 {
+			task = info
+			hasTask = true
+		}
+		delete(activeTaskInfo, taskID)
 	}
 	tasksMu.Unlock()
 
@@ -1697,9 +1714,19 @@ func (a *App) CancelTask(taskID string, url string, title string) {
 	// Clean up partial files
 	outDir := os.Getenv("PREDATOR_OUTPUT_DIR")
 	if outDir == "" {
-		outDir, _ = os.Getwd()
+		if cwd, err := os.Getwd(); err == nil {
+			outDir = cwd
+		} else {
+			outDir = "."
+		}
 	}
 
+	url := ""
+	title := ""
+	if hasTask {
+		url = task.URL
+		title = task.Title
+	}
 	// Extract video ID for better matching
 	videoID := extractVideoID(url)
 	log.Printf("CancelTask: videoID=%s, title=%s, outDir=%s", videoID, title, outDir)
@@ -1709,8 +1736,8 @@ func (a *App) CancelTask(taskID string, url string, title string) {
 
 // cleanupPartialFiles removes .part files created by yt-dlp for a given video title
 func (a *App) cleanupPartialFiles(outDir, title, videoID string) {
-	if outDir == "" || title == "" {
-		log.Printf("cleanupPartialFiles: empty outDir or title")
+	if outDir == "" || (title == "" && videoID == "") {
+		log.Printf("cleanupPartialFiles: empty outDir or identifiers")
 		return
 	}
 
@@ -1934,6 +1961,7 @@ func (a *App) worker(task DownloadTask, taskID string) {
 	ctx, cancel := context.WithCancel(context.Background())
 	tasksMu.Lock()
 	activeTasks[taskID] = cancel
+	activeTaskInfo[taskID] = task
 	tasksMu.Unlock()
 
 	// Get output directory early so it's available in defer
@@ -1946,6 +1974,7 @@ func (a *App) worker(task DownloadTask, taskID string) {
 		sem <- struct{}{}
 		tasksMu.Lock()
 		delete(activeTasks, taskID)
+		delete(activeTaskInfo, taskID)
 		tasksMu.Unlock()
 
 		// If download was cancelled, clean up partial files
@@ -2047,7 +2076,7 @@ func (a *App) worker(task DownloadTask, taskID string) {
 				dl := ytdlp.New().
 					Format(format).
 					NoPlaylist().
-					NoCheckCertificates().
+
 					IgnoreErrors().
 					Impersonate("chrome").
 					NoUpdate().
@@ -2097,6 +2126,9 @@ func (a *App) worker(task DownloadTask, taskID string) {
 
 				break // Non-merge error or last attempt
 			}
+			if downloadCtx.Err() == context.DeadlineExceeded {
+				timedOut = true
+			}
 			downloadCancel()
 		} else if task.Type == "Image" {
 			// Download images (or video thumbnails/media) from X/Twitter.
@@ -2121,6 +2153,9 @@ func (a *App) worker(task DownloadTask, taskID string) {
 			}
 
 			_, err = dl.Run(downloadCtx, task.URL)
+			if downloadCtx.Err() == context.DeadlineExceeded {
+				timedOut = true
+			}
 			downloadCancel()
 		} else {
 			// Audio download
