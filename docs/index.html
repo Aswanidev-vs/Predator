@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Predator is a free, open-source desktop downloader for YouTube, Instagram, X/Twitter, Reddit and HLS streams. Video, audio, playlists, with live progress." />
+  <title>Predator — Video & Audio Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Predator home">
+        <img class="brand-mark" src="logo.png" alt="" aria-hidden="true" />
+        <span class="brand-name">Predator</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#supported">Supported</a>
+        <a href="#how">How it works</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="header-github" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.5 18.3 4.8 18.3 4.8c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <p class="eyebrow">Free &amp; open source desktop app</p>
+        <h1 class="hero-title">
+          Download video &amp; audio from
+          <span class="accent">YouTube, Instagram, X &amp; more</span>
+        </h1>
+        <p class="hero-lead">
+          Paste a link, pick a resolution or audio format, and Predator handles the rest —
+          playlists, live progress, concurrent downloads, and automatic cleanup.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="download-cta" href="#download">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+        <p class="hero-note" id="release-note">Latest release: checking…</p>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything you need, nothing you don't</h2>
+          <p>Built for people who just want the file. No ads, no watermarks, no sign-ups.</p>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <span class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>
+            <div>
+              <h3>Multiple resolutions</h3>
+              <p>Pick from every available height, or choose best. Preview file sizes before downloading.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+            <div>
+              <h3>Audio in any format</h3>
+              <p>MP3 (V0), M4A (AAC 192k), Opus, and WAV 16-bit PCM at 44.1 kHz.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+            <div>
+              <h3>Playlists</h3>
+              <p>Fetch an entire playlist, select videos, and queue them all at once.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <div>
+              <h3>Live progress</h3>
+              <p>Speed, ETA, and percentage update in real time. Cancel anytime.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+            <div>
+              <h3>Concurrent downloads</h3>
+              <p>Up to three downloads run in parallel with automatic retries on failure.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span>
+            <div>
+              <h3>Automatic cleanup</h3>
+              <p>Partial files are removed on cancel. History keeps your last 100 downloads.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="supported" id="supported">
+      <div class="container">
+        <div class="section-head">
+          <h2>Supported sources</h2>
+          <p>Powered by yt-dlp. If a site is supported upstream, Predator supports it.</p>
+        </div>
+        <div class="chip-row">
+          <span class="chip">YouTube</span>
+          <span class="chip">Instagram</span>
+          <span class="chip">X / Twitter</span>
+          <span class="chip">Reddit</span>
+          <span class="chip">HLS / m3u8</span>
+          <span class="chip">+ hundreds more</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Three steps. No account required.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-num">01</span>
+            <h3>Paste a link</h3>
+            <p>Drop any supported URL. Predator fetches title, duration, and available resolutions.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Choose format</h3>
+            <p>Pick a resolution or audio format. Output folder is yours to choose.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Download</h3>
+            <p>Watch live progress. Files land in your folder, merged and ready to play.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="download" id="download">
+      <div class="container download-inner">
+        <h2>Get Predator</h2>
+        <p>Windows, macOS, and Linux builds are available on GitHub Releases.</p>
+        <div class="download-actions">
+          <a class="btn btn-primary" id="dl-windows" href="https://github.com" target="_blank" rel="noopener noreferrer">Download for Windows</a>
+          <a class="btn btn-ghost" id="dl-all" href="https://github.com" target="_blank" rel="noopener noreferrer">All releases</a>
+        </div>
+        <p class="download-note">Free and open source under the MIT license.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand-name">Predator</span>
+      <nav aria-label="Footer">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+      </nav>
+      <p class="footer-copy">© Predator. Built with Go &amp; Wails.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

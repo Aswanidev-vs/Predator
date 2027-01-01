@@ -18,6 +18,7 @@ import {
     CheckDuplicate
 } from '../wailsjs/go/main/App';
 import { EventsOn } from '../wailsjs/runtime/runtime';
+import gsap from 'gsap';
 
 // DOM Elements
 const urlInput = document.getElementById('url-input');
@@ -826,7 +827,7 @@ function createDownloadTask(taskId, task) {
     taskElement.innerHTML = `
         <div class="task-header">
             <div class="task-title">${escapeHtml(task.title)}</div>
-            <button class="task-cancel-btn" onclick="cancelTask('${taskId}')">Cancel</button>
+            <button class="task-cancel-btn" data-task-id="${taskId}">Cancel</button>
         </div>
         <div class="progress-container">
             <div class="progress-bar">
@@ -845,8 +846,14 @@ function createDownloadTask(taskId, task) {
         emptyState.remove();
     }
 
+    const cancelBtn = taskElement.querySelector('.task-cancel-btn');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => cancelTask(taskId));
+
     downloadsContainer.appendChild(taskElement);
     activeDownloads.set(taskId, taskElement);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.fromTo(taskElement, { opacity: 0, y: 12, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power2.out' });
+    }
 }
 
 // Update Download Progress
@@ -954,7 +961,7 @@ function createHistoryItem(item) {
     div.className = 'history-item';
 
     const isVideo = item.type === 'Video';
-    const icon = isVideo ? '🎬' : '🎵';
+    const icon = isVideo ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
     const typeClass = isVideo ? 'video' : 'audio';
     const format = isVideo ? item.resolution : item.audioFormat;
     const size = item.fileSize ? formatBytes(item.fileSize) : 'Unknown size';
@@ -974,7 +981,7 @@ function createHistoryItem(item) {
             </div>
         </div>
         <button class="history-item-folder-btn" title="Open folder" data-filepath="${encodedPath}">
-            📁
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         </button>
     `;
 
@@ -1015,10 +1022,10 @@ function hideFileNotFoundModal() {
 
 // Format bytes helper
 function formatBytes(bytes) {
-    if (bytes === 0) return '0 B';
+    if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
     const k = 1024;
     const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
     return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
 }
 
@@ -1111,6 +1118,7 @@ function checkEmptyState() {
 // Reset UI
 function resetUI() {
     currentVideoInfo = null;
+    currentPlaylistInfo = null;
     titleDisplay.textContent = '';
     titleDisplay.classList.add('hidden');
     resolutionSelect.innerHTML = '<option value="">Select resolution...</option>';
@@ -1126,7 +1134,11 @@ function switchTab(tabName) {
     });
 
     tabContents.forEach(content => {
+        const wasActive = content.classList.contains('active');
         content.classList.toggle('active', content.id === tabName);
+        if (content.id === tabName && !wasActive && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.fromTo(content, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' });
+        }
     });
 
     if (tabName === 'history') {
@@ -1162,4 +1174,18 @@ function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+
+// GSAP entrance animations (respect reduced motion)
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const runEntrance = () => {
+        gsap.from('.header', { y: -16, opacity: 0, duration: 0.45, ease: 'power2.out' });
+        gsap.from('.tabs', { y: 10, opacity: 0, duration: 0.35, delay: 0.12, ease: 'power2.out' });
+        gsap.from('.input-group', { y: 12, opacity: 0, duration: 0.35, delay: 0.2, ease: 'power2.out' });
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runEntrance, { once: true });
+    } else {
+        runEntrance();
+    }
 }

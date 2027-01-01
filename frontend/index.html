@@ -9,42 +9,65 @@
 </head>
 <body>
     <div id="app">
-        <!-- Header -->
+        <!-- Top Header & Segmented Navigation -->
         <header class="header">
-            <h1 class="title">Predator</h1>
+            <div class="brand">
+                <img class="brand-mark" src="./src/assets/logo.png" alt="Predator logo" />
+                <h1 class="title">Predator</h1>
+            </div>
+
+            <nav class="tabs" role="tablist" aria-label="Primary navigation">
+                <button class="tab-btn active" data-tab="new-download" role="tab" aria-selected="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>New Download</span>
+                </button>
+                <button class="tab-btn" data-tab="history" role="tab" aria-selected="false">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                        <path d="M12 7v5l4 2"/>
+                    </svg>
+                    <span>History</span>
+                </button>
+            </nav>
         </header>
 
         <!-- Main Content -->
         <main class="main-content">
-            <!-- Tabs -->
-            <div class="tabs">
-                <button class="tab-btn active" data-tab="new-download">
-                    <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></span> New Download
-                </button>
-                <button class="tab-btn" data-tab="history">
-                    <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M480-120q-138 0-240.5-91.5T122-440h82q14 104 92.5 172T480-200q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h110v80H120v-240h80v94q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm112-192L440-464v-216h80v184l128 128-56 56Z"/></svg></span> History
-                </button>
-            </div>
-
             <!-- New Download Tab -->
-            <div id="new-download" class="tab-content active">
+            <div id="new-download" class="tab-content active" role="tabpanel">
                 <!-- URL Input -->
                 <div class="input-group">
+                    <label for="url-input" class="field-label">Media URL</label>
                     <div class="url-input-wrapper">
-<input type="text" id="url-input" placeholder="Paste YouTube, Instagram, X/Twitter, or m3u8 URL here" autocomplete="off">
-
-                        <button id="clear-btn" class="clear-btn" title="Clear">✕</button>
+                        <span class="url-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="url-input" placeholder="Paste YouTube, Instagram, X/Twitter, Reddit, or m3u8 URL" autocomplete="off" spellcheck="false">
+                        <button id="clear-btn" class="clear-btn" type="button" title="Clear URL" aria-label="Clear URL">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Video Title -->
+                <!-- Detected Video / Playlist Title -->
                 <div id="title-display" class="title-display hidden"></div>
 
                 <!-- Format Selection with Download Type -->
                 <div class="format-selection">
-                    <div class="select-wrapper">
-                        <label>Type</label>
-                        <div class="download-type">
+                    <div class="select-wrapper type-wrapper">
+                        <label>Format Type</label>
+                        <div class="download-type" role="radiogroup" aria-label="Download type">
                             <label class="radio-label">
                                 <input type="radio" name="download-type" value="Video" checked>
                                 <span>Video</span>
@@ -59,150 +82,169 @@
                             </label>
                         </div>
                     </div>
+
                     <div class="select-wrapper" id="resolution-wrapper">
-                        <label>Resolution</label>
+                        <label for="resolution-select">Resolution</label>
                         <select id="resolution-select" disabled>
                             <option value="">Select resolution...</option>
                         </select>
                     </div>
+
                     <div class="select-wrapper hidden" id="audio-format-wrapper">
-                        <label>Audio Format</label>
+                        <label for="audio-format-select">Audio Format</label>
                         <select id="audio-format-select">
-                            <option value="mp3" selected>MP3</option>
-                            <option value="m4a">M4A</option>
+                            <option value="mp3" selected>MP3 (V0)</option>
+                            <option value="m4a">M4A (AAC 192k)</option>
                             <option value="opus">Opus</option>
-                            <option value="wav">WAV</option>
+                            <option value="wav">WAV (16-bit PCM)</option>
                         </select>
                     </div>
                 </div>
 
                 <!-- Output Directory -->
                 <div class="output-section">
-                    <div id="output-dir-display" class="output-dir">Download location not set</div>
-                    <button id="change-dir-btn" class="secondary-btn">Change Download Location</button>
+                    <div class="output-dir-row">
+                        <span class="output-icon" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </span>
+                        <div id="output-dir-display" class="output-dir">Download location not set</div>
+                        <button id="change-dir-btn" class="secondary-btn" type="button">Change</button>
+                    </div>
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="action-buttons" style="margin-top:2px;">
-                    <button id="add-btn" class="primary-btn" disabled style="color:rgb(0, 0, 0)">
-                        Download
+                <div class="action-buttons">
+                    <button id="add-btn" class="primary-btn" type="button" disabled>
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>Download</span>
                     </button>
                 </div>
 
                 <!-- Status -->
-                <div id="status-label" class="status">Ready</div>
+                <div id="status-label" class="status" role="status" aria-live="polite">Ready</div>
             </div>
 
             <!-- History Tab -->
-            <div id="history" class="tab-content">
+            <div id="history" class="tab-content" role="tabpanel">
                 <!-- History Filters -->
-            <div class="history-filters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="Video">Video</button>
-                <button class="filter-btn" data-filter="Audio">Audio</button>
-                <button class="filter-btn" data-filter="Playlist">Playlist</button>
-                <button class="clear-history-btn" id="clear-history-btn">Clear History</button>
-            </div>
+                <div class="history-filters">
+                    <div class="filter-group" role="group" aria-label="Filter downloads">
+                        <button class="filter-btn active" data-filter="all" type="button">All</button>
+                        <button class="filter-btn" data-filter="Video" type="button">Video</button>
+                        <button class="filter-btn" data-filter="Audio" type="button">Audio</button>
+                        <button class="filter-btn" data-filter="Playlist" type="button">Playlist</button>
+                    </div>
+                    <button class="clear-history-btn" id="clear-history-btn" type="button">Clear History</button>
+                </div>
 
                 <!-- Active Downloads Section -->
-                <div class="history-section">
+                <section class="history-section">
                     <h3 class="history-section-title">Active Downloads</h3>
                     <div id="downloads-container" class="downloads-container">
                         <div class="empty-state">No active downloads</div>
                     </div>
-                </div>
+                </section>
+
                 <!-- Download History Section -->
-                <div class="history-section">
+                <section class="history-section history-section-grow">
                     <h3 class="history-section-title">Completed Downloads</h3>
                     <div id="history-container" class="history-container">
                         <div class="empty-state">No download history yet</div>
                     </div>
-                </div>
+                </section>
             </div>
         </main>
     </div>
 
     <!-- Clear History Confirmation Modal -->
-    <div id="clear-history-modal" class="modal-overlay">
+    <div id="clear-history-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="clear-history-title">
         <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">Clear History</h3>
-                <button class="modal-close" id="modal-close-btn">&times;</button>
+                <h3 class="modal-title" id="clear-history-title">Clear History</h3>
+                <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <p>Are you sure you want to clear all download history?</p>
                 <p class="modal-warning">This action cannot be undone.</p>
             </div>
             <div class="modal-footer">
-                <button class="modal-btn modal-btn-secondary" id="modal-cancel-btn">Cancel</button>
-                <button class="modal-btn modal-btn-danger" id="modal-confirm-btn">Clear History</button>
+                <button class="modal-btn modal-btn-secondary" id="modal-cancel-btn" type="button">Cancel</button>
+                <button class="modal-btn modal-btn-danger" id="modal-confirm-btn" type="button">Clear History</button>
             </div>
         </div>
     </div>
 
     <!-- File Not Found Modal -->
-    <div id="file-not-found-modal" class="modal-overlay">
+    <div id="file-not-found-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="file-not-found-title">
         <div class="modal-dialog">
             <div class="modal-header">
-                <h3 class="modal-title">File Not Found</h3>
-                <button class="modal-close" id="file-not-found-close-btn">&times;</button>
+                <h3 class="modal-title" id="file-not-found-title">File Not Found</h3>
+                <button class="modal-close" id="file-not-found-close-btn" type="button" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <p id="file-not-found-message">The downloaded file could not be found.</p>
                 <p class="modal-warning">It may have been moved or deleted.</p>
             </div>
             <div class="modal-footer">
-                <button class="modal-btn modal-btn-secondary" id="file-not-found-ok-btn">OK</button>
+                <button class="modal-btn modal-btn-secondary" id="file-not-found-ok-btn" type="button">OK</button>
             </div>
         </div>
     </div>
 
     <!-- Playlist Download Modal -->
-    <div id="playlist-modal" class="modal-overlay playlist-modal">
+    <div id="playlist-modal" class="modal-overlay playlist-modal" role="dialog" aria-modal="true" aria-labelledby="playlist-modal-title">
         <div class="modal-dialog">
             <div class="playlist-dialog">
                 <div class="modal-header">
-                    <h3 class="modal-title">Download Playlist</h3>
-                    <button class="modal-close" id="playlist-close-btn">&times;</button>
+                    <h3 class="modal-title" id="playlist-modal-title">Download Playlist</h3>
+                    <button class="modal-close" id="playlist-close-btn" type="button" aria-label="Close">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <!-- Type Selection inside modal -->
-                    <div class="playlist-type-selection">
-                        <label style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; display: block;">Type</label>
-                        <div class="download-type">
-                            <label class="radio-label">
-                                <input type="radio" name="playlist-download-type" value="Video" checked>
-                                <span>VIDEO</span>
-                            </label>
-                            <label class="radio-label">
-                                <input type="radio" name="playlist-download-type" value="Audio">
-                                <span>AUDIO</span>
-                            </label>
+                    <div class="playlist-options-grid">
+                        <!-- Type Selection inside modal -->
+                        <div class="playlist-type-selection">
+                            <label class="field-label">Type</label>
+                            <div class="download-type">
+                                <label class="radio-label">
+                                    <input type="radio" name="playlist-download-type" value="Video" checked>
+                                    <span>Video</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="playlist-download-type" value="Audio">
+                                    <span>Audio</span>
+                                </label>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Resolution / Audio Format selector -->
-                    <div class="playlist-format-selection" style="margin-top: 10px;">
-                        <div id="playlist-resolution-wrapper">
-                            <label style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; display: block;">Resolution</label>
-                            <select id="playlist-resolution-select" class="playlist-select">
-                                <option value="">Select resolution...</option>
-                            </select>
-                        </div>
-                        <div id="playlist-audio-format-wrapper" class="hidden">
-                            <label style="font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; display: block;">Audio Format</label>
-                            <select id="playlist-audio-format-select" class="playlist-select">
-                                <option value="mp3" selected>MP3</option>
-                                <option value="m4a">M4A</option>
-                                <option value="opus">Opus</option>
-                                <option value="wav">WAV</option>
-                            </select>
+                        <!-- Resolution / Audio Format selector -->
+                        <div class="playlist-format-selection">
+                            <div id="playlist-resolution-wrapper">
+                                <label class="field-label" for="playlist-resolution-select">Resolution</label>
+                                <select id="playlist-resolution-select" class="playlist-select">
+                                    <option value="">Select resolution...</option>
+                                </select>
+                            </div>
+                            <div id="playlist-audio-format-wrapper" class="hidden">
+                                <label class="field-label" for="playlist-audio-format-select">Audio Format</label>
+                                <select id="playlist-audio-format-select" class="playlist-select">
+                                    <option value="mp3" selected>MP3</option>
+                                    <option value="m4a">M4A</option>
+                                    <option value="opus">Opus</option>
+                                    <option value="wav">WAV</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Select All / Count controls -->
                     <div class="playlist-controls">
-                        <button class="modal-btn modal-btn-secondary playlist-select-all-btn" id="playlist-select-all-btn">Select All</button>
+                        <button class="modal-btn modal-btn-secondary playlist-select-all-btn" id="playlist-select-all-btn" type="button">Select All</button>
                         <span class="playlist-selected-count" id="playlist-selected-count">0 selected</span>
                     </div>
 
@@ -212,8 +254,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="modal-btn modal-btn-secondary" id="playlist-cancel-btn">Cancel</button>
-                    <button class="modal-btn modal-btn-primary" id="playlist-download-btn">Download</button>
+                    <button class="modal-btn modal-btn-secondary" id="playlist-cancel-btn" type="button">Cancel</button>
+                    <button class="modal-btn modal-btn-primary" id="playlist-download-btn" type="button">Download</button>
                 </div>
             </div>
         </div>

@@ -1,51 +1,60 @@
-/* Predator UI - Cyber-Minimalist Design System */
-/* Fresh Color Scheme: Electric Dark Theme */
+/* Predator UI — Minimal Obsidian Design System */
 
 :root {
-    /* Core Palette - Electric Dark */
-    --bg-primary: #0d0d0d;
-    --bg-secondary: #141414;
-    --bg-tertiary: #1a1a1a;
-    --bg-card: #111111;
-    --bg-input: #0a0a0a;
-    
-    /* Text Colors */
-    --text-primary: #ffffff;
-    --text-secondary: #a0a0a0;
-    --text-muted: #666666;
-    --text-disabled: #444444;
-    
-    /* Accent Colors - Electric Cyan */
-    --accent-primary: #00d4ff;
-    --accent-secondary: #00a8cc;
-    --accent-tertiary: #0088a8;
-    --accent-gradient: linear-gradient(135deg, #00d4ff 0%, #00a8cc 100%);
-    --accent-glow: rgba(0, 212, 255, 0.4);
-    
-    /* Status Colors */
-    --success: #00ff88;
-    --error: #ff3366;
-    --warning: #ffaa00;
-    
-    /* Borders & Shadows */
-    --border-color: #2a2a2a;
-    --border-accent: #00d4ff;
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
-    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.6);
-    --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.15);
-    
-    /* Spacing Scale */
+    /* Neutral Obsidian Surfaces */
+    --bg-primary: #0b0c0f;
+    --bg-secondary: #101216;
+    --bg-tertiary: #171a20;
+    --bg-card: #12141a;
+    --bg-input: #0e1014;
+    --bg-hover: #1d2129;
+
+    /* Text Hierarchy */
+    --text-primary: #f4f5f7;
+    --text-secondary: #a1a8b5;
+    --text-muted: #6e7685;
+    --text-disabled: #49505e;
+
+    /* Refined Cool Accent (Predator cyan-sky) */
+    --accent-primary: #38bdf8;
+    --accent-secondary: #0ea5e9;
+    --accent-tertiary: #0284c7;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --accent-gradient: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%);
+    --accent-glow: rgba(56, 189, 248, 0.22);
+
+    /* Semantic Status */
+    --success: #34d399;
+    --success-soft: rgba(52, 211, 153, 0.12);
+    --error: #fb7185;
+    --error-soft: rgba(251, 113, 133, 0.12);
+    --warning: #fbbf24;
+
+    /* Borders & Elevation */
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --border-accent: rgba(56, 189, 248, 0.55);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+
+    /* Spacing Scale (4px base) */
     --space-xs: 4px;
     --space-sm: 8px;
     --space-md: 16px;
     --space-lg: 24px;
     --space-xl: 32px;
-    
+
     /* Border Radius */
     --radius-sm: 6px;
     --radius-md: 10px;
-    --radius-lg: 16px;
+    --radius-lg: 14px;
     --radius-full: 9999px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 140ms;
+    --dur-med: 220ms;
 }
 
 /* Base Reset */
@@ -56,11 +65,12 @@
 }
 
 html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 15px;
-    line-height: 1.6;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
 }
 
 body {
@@ -68,48 +78,57 @@ body {
     color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.06), transparent);
 }
 
-/* App Container */
 #app {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* Typography Scale */
+/* Typography */
 h1, h2, h3, h4, h5, h6 {
-    font-weight: 700;
-    line-height: 1.2;
+    font-weight: 600;
+    line-height: 1.25;
     letter-spacing: -0.02em;
 }
 
-/* Scrollbar - Minimal Dark */
+button, input, select {
+    font-family: inherit;
+}
+
+/* Accessible Focus */
+:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Minimal Scrollbar */
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--bg-secondary);
+    background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--border-color);
-    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--text-muted);
+    background: rgba(255, 255, 255, 0.26);
 }
 
-/* Selection */
 ::selection {
     background: var(--accent-primary);
-    color: var(--bg-primary);
+    color: #090b0f;
 }
 
-/* Utility Classes */
+/* Utilities */
 .hidden { display: none !important; }
 .sr-only {
     position: absolute;
@@ -123,37 +142,27 @@ h1, h2, h3, h4, h5, h6 {
     border: 0;
 }
 
-/* Animation Keyframes */
+/* Keyframes */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes slideInRight {
-    from { opacity: 0; transform: translateX(20px); }
-    to { opacity: 1; transform: translateX(0); }
+@keyframes modalSlideIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes pulse {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
-}
-
-@keyframes glow {
-    0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
-    50% { box-shadow: 0 0 40px var(--accent-glow), 0 0 60px var(--accent-glow); }
-}
-
-@keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
+    50% { opacity: 0.45; }
 }
 
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
 
-/* Font Import */
+/* Local Font Face */
 @font-face {
     font-family: 'Inter';
     font-style: normal;
@@ -176,4 +185,12 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
     src: local('Inter Bold'), local('Inter-Bold'),
          url('assets/fonts/nunito-v16-latin-regular.woff2') format('woff2');
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

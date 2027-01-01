@@ -55,7 +55,7 @@ A simple desktop app for grabbing videos and audio from YouTube and Instagram. B
 
 ## Getting Started
 
-You'll need **Go 1.24 or newer** installed.
+You'll need **Go 1.26 or newer** installed.
 
 ```bash
 # Clone the repository
@@ -125,7 +125,7 @@ wails build
 
 ## Requirements
 
-- Go 1.24+
+- Go 1.26+
 - Internet connection
 - yt-dlp and ffmpeg (auto-installed on first run)
 

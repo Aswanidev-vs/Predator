@@ -6,8 +6,8 @@ export function AddToQueue(arg1) {
   return window['go']['main']['App']['AddToQueue'](arg1);
 }
 
-export function CancelTask(arg1, arg2, arg3) {
-  return window['go']['main']['App']['CancelTask'](arg1, arg2, arg3);
+export function CancelTask(arg1) {
+  return window['go']['main']['App']['CancelTask'](arg1);
 }
 
 export function CheckAndInstallDeps() {
