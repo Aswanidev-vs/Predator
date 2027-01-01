@@ -7,10 +7,10 @@
     "build": "vite build",
     "preview": "vite preview"
   },
-  "devDependencies": {
-    "vite": "^8.4.6"
-  },
   "dependencies": {
     "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
   }
 }
