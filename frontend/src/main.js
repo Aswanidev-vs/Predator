@@ -18,6 +18,7 @@ import {
     CheckDuplicate
 } from '../wailsjs/go/main/App';
 import { EventsOn } from '../wailsjs/runtime/runtime';
+import gsap from 'gsap';
 
 // DOM Elements
 const urlInput = document.getElementById('url-input');
@@ -826,7 +827,7 @@ function createDownloadTask(taskId, task) {
     taskElement.innerHTML = `
         <div class="task-header">
             <div class="task-title">${escapeHtml(task.title)}</div>
-            <button class="task-cancel-btn" onclick="cancelTask('${taskId}')">Cancel</button>
+            <button class="task-cancel-btn" data-task-id="${taskId}">Cancel</button>
         </div>
         <div class="progress-container">
             <div class="progress-bar">
@@ -845,8 +846,14 @@ function createDownloadTask(taskId, task) {
         emptyState.remove();
     }
 
+    const cancelBtn = taskElement.querySelector('.task-cancel-btn');
+    if (cancelBtn) cancelBtn.addEventListener('click', () => cancelTask(taskId));
+
     downloadsContainer.appendChild(taskElement);
     activeDownloads.set(taskId, taskElement);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.fromTo(taskElement, { opacity: 0, y: 12, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power2.out' });
+    }
 }
 
 // Update Download Progress
@@ -1127,7 +1134,11 @@ function switchTab(tabName) {
     });
 
     tabContents.forEach(content => {
+        const wasActive = content.classList.contains('active');
         content.classList.toggle('active', content.id === tabName);
+        if (content.id === tabName && !wasActive && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.fromTo(content, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' });
+        }
     });
 
     if (tabName === 'history') {
@@ -1163,4 +1174,18 @@ function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+
+// GSAP entrance animations (respect reduced motion)
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const runEntrance = () => {
+        gsap.from('.header', { y: -16, opacity: 0, duration: 0.45, ease: 'power2.out' });
+        gsap.from('.tabs', { y: 10, opacity: 0, duration: 0.35, delay: 0.12, ease: 'power2.out' });
+        gsap.from('.input-group', { y: 12, opacity: 0, duration: 0.35, delay: 0.2, ease: 'power2.out' });
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runEntrance, { once: true });
+    } else {
+        runEntrance();
+    }
 }

@@ -177,3 +177,22 @@ h1, h2, h3, h4, h5, h6 {
     src: local('Inter Bold'), local('Inter-Bold'),
          url('assets/fonts/nunito-v16-latin-regular.woff2') format('woff2');
 }
+
+/* Overhaul polish */
+.download-task, .history-item {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.download-task:hover, .history-item:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+.btn, button {
+  transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.btn:active, button:active { transform: translateY(1px) scale(0.99); }
+.modal-backdrop, .modal {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.tab-btn { transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease; }
+.tab-btn.active { box-shadow: 0 0 0 1px var(--accent-primary) inset; }
