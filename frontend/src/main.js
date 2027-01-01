@@ -961,7 +961,7 @@ function createHistoryItem(item) {
     div.className = 'history-item';
 
     const isVideo = item.type === 'Video';
-    const icon = isVideo ? '🎬' : '🎵';
+    const icon = isVideo ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
     const typeClass = isVideo ? 'video' : 'audio';
     const format = isVideo ? item.resolution : item.audioFormat;
     const size = item.fileSize ? formatBytes(item.fileSize) : 'Unknown size';
@@ -981,7 +981,7 @@ function createHistoryItem(item) {
             </div>
         </div>
         <button class="history-item-folder-btn" title="Open folder" data-filepath="${encodedPath}">
-            📁
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
         </button>
     `;
 
